@@ -81,10 +81,36 @@ input,select,textarea{font-size:14px!important;min-height:42px}.btn{min-height:3
  .shell>main{padding:14px 12px 26px!important}
 }
 @media(min-width:701px){.shell>aside{grid-column:1}.shell>main{grid-column:2}}
+
+
+/* BMS Mitra Mobile dark navy + cyan palette */
+:root{color-scheme:dark;--bms-bg:#08131e;--bms-surface:#102737;--bms-text:#e8f2fa;--bms-muted:#9bb4c4;--bms-border:#254457;--bms-accent:#16b8d2;--bms-nav:#0d2030;--bms-nav-hover:#17394c;--bms-nav-text:#d1e3ed}
+html,body{background:#08131e!important;color:#e8f2fa!important}
+.shell,.shell>main{background:#08131e!important;color:#e8f2fa!important}
+.shell>aside{background:#0d2030!important;color:#e8f2fa!important;border-right:1px solid #254053!important}
+.shell>aside h1,.shell>aside h1 small{color:#e8f2fa!important}
+#tabs .tab{color:#d1e3ed!important;background:transparent!important;border-color:transparent!important}
+#tabs .tab:hover,#tabs .tab.active{background:#17394c!important;color:#66e6ef!important}
+.stat,.panel,.check,.tablewrap{background:#102737!important;color:#e8f2fa!important;border-color:#254457!important}
+.stat small,.muted,footer{color:#9bb4c4!important}
+.stat strong,.total{color:#5be4ec!important}
+.panel h2,.panel h3{color:#e8f2fa!important}
+label{color:#bad3e0!important}
+input,select,textarea{background:#071924!important;color:#f0f8fc!important;border-color:#315163!important}
+input::placeholder,textarea::placeholder{color:#779aab!important}
+.btn{background:#16b8d2!important;color:#04131c!important;border-color:#16b8d2!important}
+.btn.light{background:#17394c!important;color:#d1e3ed!important;border-color:#315163!important}
+.btn.danger{background:rgba(239,68,68,.12)!important;color:#ffb4b4!important;border-color:rgba(239,68,68,.3)!important}
+.tablewrap{background:#102737!important}
+table{background:#102737!important;color:#e8f2fa!important}
+th{background:#17394c!important;color:#a0c7d8!important;border-color:#244154!important}
+td{background:#102737!important;color:#e8f2fa!important;border-color:#244154!important}
+.pill{background:#245266!important;color:#d1e3ed!important}.pill.ok{background:#173d36!important;color:#80e0a8!important}.pill.warn{background:#493b1e!important;color:#f4cf7a!important}
+.notice{background:#493b1e!important;border-color:#8b6a2a!important;color:#ffe3a3!important}
+.empty{color:#9bb4c4!important}
+@media(max-width:700px){.mobile-topbar{background:#0d2030!important;color:#fff!important;border-bottom-color:#254053!important}.mobile-menu-toggle,.mobile-drawer-head button{background:#17394c!important;color:#66e6ef!important}.shell>aside{background:#0d2030!important}}
 </style></head><body>
 <header class="desktop-header"><div class="head"><div class="brand"><div class="logo">🚚</div><div><h1>Expedisi Bangrizal</h1><small>Operasional Owner · Offline</small></div></div><span class="offline">● Data lokal</span></div></header>
-<div class="mobile-topbar"><button class="mobile-menu-toggle" type="button" aria-label="Buka menu" data-action="open-menu">☰</button><strong>Expedisi Bangrizal</strong><span>OFFLINE</span></div>
-<div class="mobile-nav-backdrop" id="navBackdrop" onclick="closeMobileMenu()"></div>
 <div class="shell"><div class="mobile-topbar"><button type="button" class="mobile-menu-toggle" data-action="open-menu" aria-label="Buka menu">☰</button><strong>Expedisi Bangrizal</strong><span>OFFLINE</span></div><div id="navBackdrop" class="mobile-nav-backdrop" data-action="close-menu"></div><aside id="sidebar"><div class="mobile-drawer-head"><strong>Menu Expedisi</strong><button type="button" onclick="closeMobileMenu()" aria-label="Tutup menu">×</button></div><h1>EXPEDISI<br><small>Bangrizal · Owner</small></h1><nav id="tabs" class="tabs"></nav></aside>
 <main><section id="stats" class="stats"></section><section id="view"></section><footer>Expedisi Bangrizal · Data tersimpan di perangkat ini. Backup berkala.</footer></main></div>
 <script>
