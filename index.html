@@ -290,5 +290,5 @@ function backup(){let blob=new Blob([JSON.stringify({app:'Expedisi Bangrizal',da
 function restore(e){let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result),d=x.data||x;if(!d.sj||!d.inv||!d.payments)throw 0;if(confirm('Ganti data saat ini dengan backup?')){db={...blank(),...d};save();alert('Backup dipulihkan')}}catch{alert('File backup tidak valid')}};r.readAsText(e.target.files[0])}
 function clearAll(){if(confirm('Hapus seluruh data? Tindakan tidak dapat dibatalkan.')){db=blank();save()}}
 pages.master=masterPage;
-boot();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=6').catch(()=>{});
+boot();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=7').catch(()=>{});
 </script></body></html>
