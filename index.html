@@ -154,6 +154,32 @@ td{background:#fff!important;color:#1f2937!important;border-color:#edf0f3!import
  .mobile-drawer-head{display:flex!important;align-items:center!important;justify-content:space-between!important}
  .mobile-drawer-head strong{font-size:20px!important}
 }
+
+/* BMS Mitra drawer typography: restore strong, high-contrast menu labels */
+#tabs .tab,
+#tabs .nav-group>summary,
+#tabs .nav-subgroup>summary{
+  color:#343b45!important;
+  font-size:16px!important;
+  font-weight:600!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+#tabs .nav-label{color:inherit!important;opacity:1!important}
+#tabs .nav-icon{color:#7d8790!important;opacity:1!important}
+#tabs .tab.active,
+#tabs .tab.active .nav-label{color:#176b7a!important;font-weight:650!important}
+#tabs .tab.active .nav-icon{color:#16899a!important}
+#tabs .nav-group>summary:hover,
+#tabs .nav-subgroup>summary:hover{color:#176b7a!important}
+@media(max-width:700px){
+ #tabs .tab,#tabs .nav-group>summary,#tabs .nav-subgroup>summary{
+  font-size:16px!important;
+  font-weight:600!important;
+  line-height:1.35!important;
+ }
+ #tabs .nav-sub .tab{font-size:15px!important;font-weight:550!important}
+}
 </style></head><body>
 <header class="desktop-header"><div class="head"><div class="brand"><div class="logo">🚚</div><div><h1>Expedisi Bangrizal</h1><small>Operasional Owner · Offline</small></div></div><span class="offline">● Data lokal</span></div></header>
 <div class="shell"><div class="mobile-topbar"><button type="button" class="mobile-menu-toggle" data-action="open-menu" aria-label="Buka menu">☰</button><strong>Expedisi Bangrizal</strong><span>OFFLINE</span></div><div id="navBackdrop" class="mobile-nav-backdrop" data-action="close-menu"></div><aside id="sidebar"><div class="mobile-drawer-head"><strong>Menu Expedisi</strong><button type="button" onclick="closeMobileMenu()" aria-label="Tutup menu">×</button></div><h1>EXPEDISI<br><small>Bangrizal · Owner</small></h1><nav id="tabs" class="tabs"></nav></aside>
