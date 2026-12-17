@@ -190,14 +190,35 @@ td{background:#fff!important;color:#1f2937!important;border-color:#edf0f3!import
  }
  #tabs .nav-sub .tab{font-size:13px!important}
 }
+
+.login-screen{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:20px;background:#f4f6f8}
+.login-card{width:min(420px,100%);background:#fff;border:1px solid #e3e8ee;border-radius:16px;padding:24px;box-shadow:0 12px 36px rgba(16,24,40,.10)}
+.login-card h2{margin:0 0 8px;color:#18212b;font-size:21px}.login-card p{color:#667085;font-size:13px;line-height:1.5}
+.login-card label{display:block;margin:13px 0 6px}.login-card input{min-height:44px}
+.login-card .btn{width:100%;margin-top:16px;min-height:44px}
+.login-error{color:#b42318!important;min-height:18px;margin:10px 0 0!important}
+.session-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 4px 16px;padding:9px 10px;border:1px solid #e3e8ee;border-radius:9px;background:#f8fafb;font-size:11px;color:#667085}
+.session-bar button{padding:5px 9px;min-height:28px}
 </style></head><body>
-<header class="desktop-header"><div class="head"><div class="brand"><div class="logo">🚚</div><div><h1>Expedisi Bangrizal</h1><small>Operasional Owner · Offline</small></div></div><span class="offline">● Data lokal</span></div></header>
-<div class="shell"><div class="mobile-topbar"><button type="button" class="mobile-menu-toggle" data-action="open-menu" aria-label="Buka menu">☰</button><strong>Expedisi Bangrizal</strong><span>OFFLINE</span></div><div id="navBackdrop" class="mobile-nav-backdrop" data-action="close-menu"></div><aside id="sidebar"><div class="mobile-drawer-head"><strong>Menu Expedisi</strong><button type="button" onclick="closeMobileMenu()" aria-label="Tutup menu">×</button></div><h1>EXPEDISI<br><small>Bangrizal · Owner</small></h1><nav id="tabs" class="tabs"></nav></aside>
-<main><section id="stats" class="stats"></section><section id="view"></section><footer>Expedisi Bangrizal · Data tersimpan di perangkat ini. Backup berkala.</footer></main></div>
+<div id="loginScreen" class="login-screen"><form class="login-card" onsubmit="handleLogin(event)"><h2>Masuk Expedisi Bangrizal</h2><p>Gunakan email dan password akun Owner GasPos. Data Expedisi tersimpan terpisah di database yang sama.</p><label>Email Owner</label><input name="email" type="email" autocomplete="username" required placeholder="Email akun Owner"><label>Password</label><input name="password" type="password" autocomplete="current-password" required placeholder="Password"><p id="loginError" class="login-error"></p><button class="btn" id="loginButton">Masuk</button></form></div>
+<header class="desktop-header"><div class="head"><div class="brand"><div class="logo">🚚</div><div><h1>Expedisi Bangrizal</h1><small>Operasional Owner · Online</small></div></div><span class="offline">● Database online</span></div></header>
+<div class="shell"><div class="mobile-topbar"><button type="button" class="mobile-menu-toggle" data-action="open-menu" aria-label="Buka menu">☰</button><strong>Expedisi Bangrizal</strong><span>ONLINE</span></div><div id="navBackdrop" class="mobile-nav-backdrop" data-action="close-menu"></div><aside id="sidebar"><div class="mobile-drawer-head"><strong>Menu Expedisi</strong><button type="button" onclick="closeMobileMenu()" aria-label="Tutup menu">×</button></div><h1>EXPEDISI<br><small>Bangrizal · Owner</small></h1><div class="session-bar"><span id="sessionLabel">Akun Owner</span><button type="button" class="btn light" onclick="logout()">Keluar</button></div><nav id="tabs" class="tabs"></nav></aside>
+<main><section id="stats" class="stats"></section><section id="view"></section><footer>Expedisi Bangrizal · Data tersinkron ke database online Gaspos Online. Backup berkala tetap disarankan.</footer></main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL="https://lflnbaqpmkjjyxpznozg.supabase.co",SUPABASE_KEY="sb_publishable_El3vJYt5c12ZvgcHv6c_Ng_CyIlAuqU",SUPABASE_TABLE="expedisi_bangrizal_state";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null,saveQueue=Promise.resolve();
 const KEY='expedisi_bangrizal_v2',$=s=>document.querySelector(s),money=n=>'Rp '+(Number(n)||0).toLocaleString('id-ID'),today=()=>new Date().toISOString().slice(0,10),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const blank=()=>({sj:[],inv:[],payments:[],payouts:[],expenses:[],masters:{pelanggan:[],area:[],kendaraan:[],driver:[]}});let db=load(),tab='dashboard',editing=null;db.masters={pelanggan:[],area:[],kendaraan:[],driver:[],...(db.masters||{})};
-function load(){try{return {...blank(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return blank()}}function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+const blank=()=>({sj:[],inv:[],payments:[],payouts:[],expenses:[],masters:{pelanggan:[],area:[],kendaraan:[],driver:[]}});
+let db=blank(),tab='dashboard',editing=null;
+function normalizeData(value){const d={...blank(),...(value||{})};d.masters={...blank().masters,...(d.masters||{})};return d}
+function showLogin(message=''){const screen=$('#loginScreen');if(screen)screen.style.display='flex';const err=$('#loginError');if(err)err.textContent=message}
+function hideLogin(){const screen=$('#loginScreen');if(screen)screen.style.display='none'}
+async function handleLogin(e){e.preventDefault();const form=e.target,button=$('#loginButton');button.disabled=true;button.textContent='Memeriksa...';$('#loginError').textContent='';const {data,error}=await supabaseClient.auth.signInWithPassword({email:form.elements.email.value.trim(),password:form.elements.password.value});button.disabled=false;button.textContent='Masuk';if(error){$('#loginError').textContent='Login gagal: '+error.message;return}await boot(data.session)}
+async function logout(){await supabaseClient.auth.signOut();currentUser=null;showLogin('Anda sudah keluar. Silakan masuk kembali.')}
+async function save(){localStorage.setItem(KEY,JSON.stringify(db));render();if(!currentUser)return;const snapshot=JSON.parse(JSON.stringify(db)),userId=currentUser.id;saveQueue=saveQueue.catch(()=>{}).then(async()=>{const {error}=await supabaseClient.from(SUPABASE_TABLE).upsert({id:true,data:snapshot,updated_by:userId,updated_at:new Date().toISOString()});if(error){console.error(error);alert('Gagal menyimpan ke database online: '+error.message)}});return saveQueue}
+async function boot(session=null){try{if(!session){const result=await supabaseClient.auth.getSession();if(result.error)throw result.error;session=result.data.session}if(!session){currentUser=null;showLogin();return}currentUser=session.user;const {data,error}=await supabaseClient.from(SUPABASE_TABLE).select('data').eq('id',true).maybeSingle();if(error)throw error;if(data&&data.data){db=normalizeData(data.data)}else{let local={};try{local=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{}db=normalizeData(local);await save()}localStorage.setItem(KEY,JSON.stringify(db));$('#sessionLabel').textContent='Online · '+(currentUser.email||'Owner');hideLogin();render()}catch(error){currentUser=null;showLogin('Tidak dapat membuka database. Pastikan akun ini memiliki role OWNER di GasPos. '+(error.message||''))}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function date(s){return s?new Date(s+'T00:00:00').toLocaleDateString('id-ID'):'-'}function invFor(id){return db.inv.find(i=>i.sjIds.includes(id))}function sjs(i){return i.sjIds.map(id=>db.sj.find(s=>s.id===id)).filter(Boolean)}function invTotal(i){return sjs(i).reduce((a,s)=>a+ +s.nilai,0)}function payFor(id){return db.payments.find(p=>p.invId===id)}function received(){return db.payments.reduce((a,p)=>a+ +p.received,0)}function paidOwner(){return db.payouts.reduce((a,p)=>a+ +p.nominal,0)}function totalBop(){return db.expenses.reduce((a,e)=>a+ +e.nominal,0)}function remainingFunds(){return received()-totalBop()-paidOwner()}
 const navGroups=[
@@ -267,5 +288,5 @@ function backup(){let blob=new Blob([JSON.stringify({app:'Expedisi Bangrizal',da
 function restore(e){let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result),d=x.data||x;if(!d.sj||!d.inv||!d.payments)throw 0;if(confirm('Ganti data saat ini dengan backup?')){db={...blank(),...d};save();alert('Backup dipulihkan')}}catch{alert('File backup tidak valid')}};r.readAsText(e.target.files[0])}
 function clearAll(){if(confirm('Hapus seluruh data? Tindakan tidak dapat dibatalkan.')){db=blank();save()}}
 pages.master=masterPage;
-render();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=4').catch(()=>{});
+boot();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=5').catch(()=>{});
 </script></body></html>
