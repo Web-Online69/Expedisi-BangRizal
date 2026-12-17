@@ -38,6 +38,49 @@ th,td{text-align:left;padding:7px 9px;border-bottom:1px solid #edf0f2;vertical-a
 input,select,textarea{font-size:14px!important;min-height:42px}.btn{min-height:38px}.actions{flex-wrap:wrap}.actions .btn{flex:1 1 auto}
 .tablewrap{max-width:100%;overflow-x:auto}th,td{padding:6px 7px;min-width:92px;white-space:nowrap}.checks{grid-template-columns:1fr}.notice{font-size:12px;line-height:1.45}.total{font-size:19px}footer{padding:12px 4px}}
 @media(min-width:701px) and (max-width:900px){.shell{grid-template-columns:180px minmax(0,1fr)}.shell>main{padding:18px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* BMS Mitra Mobile navigation pattern */
+:root{--bms-nav:#0d2030;--bms-nav-border:#254053;--bms-nav-text:#d1e3ed;--bms-nav-muted:#8ba6b6}
+.shell{grid-template-columns:250px minmax(0,1fr)}
+.shell>aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--bms-nav)!important;color:var(--bms-nav-text)!important;border-right:1px solid var(--bms-nav-border)!important;padding:22px 14px!important}
+.shell>aside h1{font-size:20px!important;letter-spacing:.02em;color:#f1f7fa!important;margin:0 0 22px!important;padding:0 10px!important}
+.shell>aside h1 small{color:var(--bms-nav-muted)!important;font-size:11px!important}
+#tabs.tabs{display:block!important;overflow:visible!important;padding:0!important;margin:0!important}
+#tabs .tab{display:flex!important;align-items:center;gap:10px;width:100%!important;min-height:42px;text-align:left!important;padding:10px 12px!important;margin:4px 0!important;border:0!important;border-radius:9px!important;background:transparent!important;color:var(--bms-nav-text)!important;font-size:13px!important;font-weight:500!important;white-space:normal!important}
+#tabs .tab:hover{background:#17394c!important;color:#66e6ef!important}
+#tabs .tab.active{position:relative;background:#17394c!important;color:#66e6ef!important;font-weight:700!important}
+#tabs .tab.active:before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 4px 4px 0;background:#17b8d2}
+#tabs .nav-icon{width:18px;height:18px;flex:0 0 18px;display:inline-grid;place-items:center;color:#8ba6b6}
+#tabs .nav-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#tabs .tab.active .nav-icon,#tabs .tab:hover .nav-icon{color:#66e6ef}
+#tabs .nav-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-group{margin:7px 0 10px!important}
+.nav-group>summary{display:flex;align-items:center;gap:10px;min-height:42px;list-style:none;cursor:pointer;padding:10px 12px!important;color:#d1e3ed!important;font-size:13px;font-weight:700;border-radius:9px}
+.nav-group>summary::-webkit-details-marker{display:none}
+.nav-group>summary:after{content:"▾";margin-left:auto;color:#66e6ef}
+.nav-group:not([open])>summary:after{content:"▸"}
+.nav-group>summary:hover{background:#17394c;color:#66e6ef!important}
+.nav-sub{padding:3px 0 3px 11px!important;border-left:1px solid #315163!important;margin:2px 0 3px 20px!important}
+.nav-sub .tab{min-height:38px!important;padding:8px 10px!important;margin:2px 0!important;font-size:12.5px!important}
+.mobile-topbar{display:none!important}
+.mobile-nav-backdrop{display:none;position:fixed;inset:0;background:rgba(4,16,25,.52);z-index:1000}
+.mobile-drawer-head{display:none!important}
+@media(max-width:700px){
+ .shell{display:block!important;min-height:100vh}
+ .mobile-topbar{display:flex!important;position:sticky;top:0;z-index:900;align-items:center;gap:12px;min-height:56px;padding:8px 14px;background:#0d2030;color:#fff;border-bottom:1px solid #254053}
+ .mobile-topbar strong{font-size:15px;flex:1}
+ .mobile-topbar span{font-size:10px;color:#8ba6b6;font-weight:700}
+ .mobile-menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-height:40px;padding:0;border-radius:8px;background:#17394c;color:#66e6ef;font-size:20px}
+ .shell>aside{position:fixed!important;z-index:1100;left:0;top:0;bottom:0;width:min(290px,86vw)!important;height:100dvh!important;max-height:none!important;overflow-y:auto!important;transform:translateX(-105%);transition:transform .22s ease;padding:16px 13px!important;border-right:1px solid #254053!important;border-bottom:0!important;box-shadow:12px 0 30px rgba(0,0,0,.18)}
+ .shell>aside.mobile-open{transform:translateX(0)}
+ .mobile-nav-backdrop.show{display:block!important}
+ .mobile-drawer-head{display:flex!important;align-items:center;justify-content:space-between;margin:0 0 16px;padding:0 5px;color:#fff}
+ .mobile-drawer-head button{width:34px;height:34px;min-height:34px;padding:0;background:#17394c;color:#fff;font-size:21px}
+ .shell>aside h1{font-size:18px!important;margin:0 0 18px!important}
+ #tabs .tab{min-height:42px!important}
+ .shell>main{padding:14px 12px 26px!important}
+}
+@media(min-width:701px){.shell>aside{grid-column:1}.shell>main{grid-column:2}}
 </style></head><body>
 <header class="desktop-header"><div class="head"><div class="brand"><div class="logo">🚚</div><div><h1>Expedisi Bangrizal</h1><small>Operasional Owner · Offline</small></div></div><span class="offline">● Data lokal</span></div></header>
 <div class="mobile-topbar"><button class="mobile-menu-toggle" type="button" aria-label="Buka menu" data-action="open-menu">☰</button><strong>Expedisi Bangrizal</strong><span>OFFLINE</span></div>
@@ -50,14 +93,28 @@ const blank=()=>({sj:[],inv:[],payments:[],payouts:[],expenses:[],masters:{pelan
 function load(){try{return {...blank(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return blank()}}function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function date(s){return s?new Date(s+'T00:00:00').toLocaleDateString('id-ID'):'-'}function invFor(id){return db.inv.find(i=>i.sjIds.includes(id))}function sjs(i){return i.sjIds.map(id=>db.sj.find(s=>s.id===id)).filter(Boolean)}function invTotal(i){return sjs(i).reduce((a,s)=>a+ +s.nilai,0)}function payFor(id){return db.payments.find(p=>p.invId===id)}function received(){return db.payments.reduce((a,p)=>a+ +p.received,0)}function paidOwner(){return db.payouts.reduce((a,p)=>a+ +p.nominal,0)}function totalBop(){return db.expenses.reduce((a,e)=>a+ +e.nominal,0)}function remainingFunds(){return received()-totalBop()-paidOwner()}
-const nav=[['dashboard','Ringkasan'],['sj','Surat Jalan'],['inv','Invoice'],['payments','Pembayaran'],['payouts','Penyaluran Dana'],['expenses','BOP Expedisi'],['master','Master Data'],['reports','Laporan'],['backup','Backup']];
+const navGroups=[
+ {label:'Master Data',icon:'grid',items:[['master','Master Data']]},
+ {label:'Operasional',icon:'truck',items:[['sj','Surat Jalan'],['inv','Invoice']]},
+ {label:'Keuangan',icon:'wallet',items:[['payments','Pembayaran'],['payouts','Penyaluran Dana'],['expenses','BOP Expedisi']]},
+ {label:'Laporan & Sistem',icon:'chart',items:[['reports','Laporan'],['backup','Backup']]}
+];
+const navIcons={
+ home:'<svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>',
+ grid:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+ truck:'<svg viewBox="0 0 24 24"><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="18" cy="18" r="1.8"/></svg>',
+ wallet:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 8h18M16 14h2"/></svg>',
+ chart:'<svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17M8 15l4-4 3 2 5-7"/></svg>'
+};
+function navButton(key,label){const icon=key==='dashboard'?'home':key==='master'?'grid':key==='reports'||key==='backup'?'chart':key==='payments'||key==='payouts'||key==='expenses'?'wallet':'truck';return '<button type="button" class="tab '+(tab===key?'active':'')+'" data-tab="'+key+'" onclick="setTab(\\''+key+'\\')"><span class="nav-icon">'+navIcons[icon]+'</span><span class="nav-label">'+label+'</span></button>'}
+function renderNav(){const activeGroup=navGroups.find(g=>g.items.some(([k])=>k===tab));$('#tabs').innerHTML=navButton('dashboard','Ringkasan')+navGroups.map(g=>'<details class="nav-group" '+(g===activeGroup?'open':'')+'><summary><span class="nav-icon">'+navIcons[g.icon]+'</span><span class="nav-label">'+g.label+'</span></summary><div class="nav-sub">'+g.items.map(([k,n])=>navButton(k,n)).join('')+'</div></details>').join('')}
 function setTab(t){if(!pages[t])return;tab=t;editing=null;closeMobileMenu();render()}
 function syncTabFromHash(){const t=location.hash.replace('#tab-','');if(pages[t]&&tab!==t){tab=t;editing=null;closeMobileMenu();render()}}
 window.addEventListener('hashchange',syncTabFromHash);
-function toggleMobileMenu(){const a=$('#sidebar'),b=$('#navBackdrop');a.classList.toggle('mobile-open');b.classList.toggle('show');document.body.classList.toggle('mobile-menu-open',a.classList.contains('mobile-open'))}function closeMobileMenu(){const a=$('#sidebar'),b=$('#navBackdrop');if(a)a.classList.remove('mobile-open');if(b)b.classList.remove('show');document.body.classList.remove('mobile-menu-open')}function table(h,rows){return '<div class="tablewrap"><table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+(rows||'<tr><td class="empty" colspan="'+h.length+'">Belum ada data</td></tr>')+'</tbody></table></div>'}
+function toggleMobileMenu(){const a=$('#sidebar'),b=$('#navBackdrop');a.classList.toggle('mobile-open');b.classList.toggle('show');document.body.classList.toggle('mobile-menu-open',a.classList.contains('mobile-open'))}document.addEventListener('click',e=>{if(e.target.closest('[data-action="open-menu"]'))toggleMobileMenu()});function closeMobileMenu(){const a=$('#sidebar'),b=$('#navBackdrop');if(a)a.classList.remove('mobile-open');if(b)b.classList.remove('show');document.body.classList.remove('mobile-menu-open')}function table(h,rows){return '<div class="tablewrap"><table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+(rows||'<tr><td class="empty" colspan="'+h.length+'">Belum ada data</td></tr>')+'</tbody></table></div>'}
 function acts(t,id){return '<div class="actions"><button class="btn light" onclick="edit(\''+t+'\',\''+id+'\')">Edit</button><button class="btn danger" onclick="del(\''+t+'\',\''+id+'\')">Hapus</button></div>'}
 function f(label,name,type='text',extra=''){return '<div class="field"><label>'+label+'</label><input name="'+name+'" type="'+type+'" '+extra+'></div>'}
-function render(){ $('#tabs').innerHTML=nav.map(([k,n])=>'<a class="tab '+(tab===k?'active':'')+'" href="#tab-'+k+'" onclick="setTab(\''+k+'\');return false">'+n+'</a>').join('');
+function render(){ renderNav();
 let open=db.sj.filter(s=>!invFor(s.id)).length;$('#stats').innerHTML=[['SJ belum INV',open],['Uang diterima',money(received())],['Total BOP',money(db.expenses.reduce((a,e)=>a+ +e.nominal,0))],['Sisa dana',money(Math.max(0,received()-paidOwner()))]].map(([a,b])=>'<div class="stat"><small>'+a+'</small><strong>'+b+'</strong></div>').join('');
 $('#view').innerHTML=pages[tab]();fillMasterLists();if(tab==='master')masterFormHint();if(tab==='inv')fillInv();if(tab==='payments')fillPay();if(editing&&!editing.type.startsWith('master-'))fillEdit()}
 const pages={
