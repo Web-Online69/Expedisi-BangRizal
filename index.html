@@ -32,9 +32,65 @@
  .tab{padding:8px 10px;font-size:11px}
  .panel{padding:10px}
 }
+
+/* BMS Mitra Mobile inspired app shell */
+:root{--navy:#102b46;--blue:#0b7285;--gold:#16b8d2;--bg:#f5f7fa;--ink:#202a35;--muted:#667085;--line:#e4e7ec}
+body{background:#f5f7fa;color:#202a35;font-family:Inter,system-ui,-apple-system,Arial,sans-serif}
+.desktop-header{display:none}
+.shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+.shell>aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 14px;background:#fff;border-right:1px solid #e4e7ec}
+.shell>aside h1{font-size:17px;letter-spacing:.04em;color:#17212b;line-height:1.4;margin:0 0 22px;padding:0 10px}
+.shell>aside h1 small{font-size:11px;color:#667085;font-weight:500;letter-spacing:0}
+.tabs{display:flex;flex-direction:column;gap:4px;padding:0;margin:0;overflow:visible}
+.tab{width:100%;text-align:left;white-space:normal;padding:11px 13px;border:0;border-radius:9px;background:transparent;color:#344054;font-size:14px;font-weight:600}
+.tab:hover,.tab.active{background:#e8f7fa;color:#08788a}
+.shell>main{width:100%;max-width:1250px;margin:0 auto;padding:24px 26px 36px;min-width:0}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.stat,.panel{background:#fff;border:1px solid #e4e7ec;border-radius:12px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.stat{padding:15px}.stat small{color:#667085;font-size:12px}.stat strong{color:#17212b;font-size:18px}
+.panel{padding:18px;margin-bottom:14px}.panel h2{color:#17212b;font-size:17px;font-weight:700}
+label{color:#475467}input,select,textarea{background:#fff;border-color:#d0d5dd;color:#202a35;min-height:42px}
+.btn{background:#0b7285;color:#fff}.btn.light{background:#f2f4f7;color:#344054}.btn.danger{background:#fef3f2;color:#b42318}.btn.gold{background:#16b8d2;color:#083344}
+.notice{background:#fffaeb;border-color:#fedf89;color:#854a0e}
+.tablewrap{border:1px solid #eaecf0;border-radius:9px}
+table{min-width:650px}th{background:#f9fafb;color:#475467}td{color:#344054}
+.mobile-topbar,.mobile-nav-backdrop,.mobile-drawer-head{display:none}
+footer{color:#98a2b3}
+@media(max-width:900px){
+ body.mobile-menu-open{overflow:hidden}
+ .mobile-topbar{position:sticky;top:0;z-index:1000;display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:54px;padding:7px 10px;background:#fff;border-bottom:1px solid #e4e7ec;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+ .mobile-topbar strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;color:#17212b}
+ .mobile-topbar>span{font-size:10px;font-weight:700;color:#08788a;background:#e8f7fa;border:1px solid #cdebf0;border-radius:999px;padding:4px 7px}
+ .mobile-menu-toggle{width:38px!important;min-width:38px!important;min-height:38px!important;padding:0!important;display:grid!important;place-items:center!important;background:#fff!important;color:#344054!important;border:1px solid #d0d5dd!important;font-size:20px!important}
+ .mobile-nav-backdrop{display:block;position:fixed;inset:0;z-index:1090;pointer-events:none;opacity:0;background:rgba(15,23,42,.38);transition:opacity .18s ease}
+ .mobile-nav-backdrop.show{pointer-events:auto;opacity:1}
+ .shell{display:block;min-height:calc(100vh - 54px)}
+ .shell>aside{position:fixed;top:0;left:0;bottom:0;z-index:1100;width:min(86vw,320px);height:100dvh;max-height:100dvh;overflow-y:auto;transform:translateX(-104%);transition:transform .2s ease;padding:0 10px 18px;background:#fff;border-right:1px solid #e4e7ec;box-shadow:10px 0 30px rgba(16,24,40,.14)}
+ .shell>aside.mobile-open{transform:translateX(0)}
+ .shell>aside>h1{display:block;margin:10px 0 16px;padding:10px 12px}
+ .mobile-drawer-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;margin:0 -10px 8px;padding:8px 10px 8px 14px;background:#fff;border-bottom:1px solid #e4e7ec}
+ .mobile-drawer-head strong{font-size:15px;color:#17212b}
+ .mobile-drawer-head button{width:36px!important;min-width:36px!important;min-height:36px!important;padding:0!important;display:grid!important;place-items:center!important;background:#fff!important;color:#475467!important;border:1px solid #e4e7ec!important;font-size:22px!important}
+ .tabs{display:flex;flex-direction:column;gap:3px;padding:0 2px}
+ .tab{width:100%;min-height:44px;text-align:left;padding:11px 13px}
+ .shell>main{padding:14px 12px 28px;max-width:none}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:12px}
+ .stat{padding:11px;min-width:0}.stat strong{font-size:15px;overflow-wrap:anywhere}
+ .panel{padding:13px;margin-bottom:11px}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .full{grid-column:1}
+ input,select,textarea{font-size:16px;min-height:44px}
+ .actions{flex-wrap:wrap}
+ .actions .btn{flex:1 1 auto;min-height:42px}
+ .tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+@media(max-width:380px){.shell>main{padding:11px 9px 24px}.stats{gap:7px}.stat{padding:9px}.stat strong{font-size:14px}}
 </style></head><body>
-<header><div class="head"><div class="brand"><div class="logo">🚚</div><div><h1>Expedisi Bangrizal</h1><small>Operasional Nanang · Offline</small></div></div><span class="offline">● Data lokal</span></div></header>
-<main><section id="stats" class="stats"></section><nav id="tabs" class="tabs"></nav><section id="view"></section><footer>Expedisi Bangrizal · Data tersimpan di perangkat ini. Backup berkala.</footer></main>
+<header class="desktop-header"><div class="head"><div class="brand"><div class="logo">🚚</div><div><h1>Expedisi Bangrizal</h1><small>Operasional Nanang · Offline</small></div></div><span class="offline">● Data lokal</span></div></header>
+<div class="mobile-topbar"><button class="mobile-menu-toggle" type="button" aria-label="Buka menu" onclick="toggleMobileMenu()">☰</button><strong>Expedisi Bangrizal</strong><span>OFFLINE</span></div>
+<div class="mobile-nav-backdrop" id="navBackdrop" onclick="closeMobileMenu()"></div>
+<div class="shell"><aside id="sidebar"><div class="mobile-drawer-head"><strong>Menu Expedisi</strong><button type="button" onclick="closeMobileMenu()" aria-label="Tutup menu">×</button></div><h1>EXPEDISI<br><small>Bangrizal · Nanang</small></h1><nav id="tabs"></nav></aside>
+<main><section id="stats" class="stats"></section><section id="view"></section><footer>Expedisi Bangrizal · Data tersimpan di perangkat ini. Backup berkala.</footer></main></div>
 <script>
 const KEY='expedisi_bangrizal_v1',$=s=>document.querySelector(s),money=n=>'Rp '+(Number(n)||0).toLocaleString('id-ID'),today=()=>new Date().toISOString().slice(0,10),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const blank=()=>({sj:[],inv:[],payments:[],payouts:[],expenses:[]});let db=load(),tab='dashboard',editing=null;
@@ -42,7 +98,7 @@ function load(){try{return {...blank(),...JSON.parse(localStorage.getItem(KEY)||
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function date(s){return s?new Date(s+'T00:00:00').toLocaleDateString('id-ID'):'-'}function invFor(id){return db.inv.find(i=>i.sjIds.includes(id))}function sjs(i){return i.sjIds.map(id=>db.sj.find(s=>s.id===id)).filter(Boolean)}function invTotal(i){return sjs(i).reduce((a,s)=>a+ +s.nilai,0)}function payFor(id){return db.payments.find(p=>p.invId===id)}function fee(i){return sjs(i).length*100000}function received(){return db.payments.reduce((a,p)=>a+ +p.received,0)}function company(){return db.payments.reduce((a,p)=>a+ +p.fee,0)}function paidNanang(){return db.payouts.reduce((a,p)=>a+ +p.nominal,0)}
 const nav=[['dashboard','Ringkasan'],['sj','Surat Jalan'],['inv','Invoice'],['payments','Pembayaran'],['payouts','Bayar Nanang'],['expenses','Pengeluaran'],['reports','Laporan'],['backup','Backup']];
-function setTab(t){tab=t;editing=null;render()}function table(h,rows){return '<div class="tablewrap"><table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+(rows||'<tr><td class="empty" colspan="'+h.length+'">Belum ada data</td></tr>')+'</tbody></table></div>'}
+function setTab(t){tab=t;editing=null;closeMobileMenu();render()}function toggleMobileMenu(){const a=$('#sidebar'),b=$('#navBackdrop');a.classList.toggle('mobile-open');b.classList.toggle('show');document.body.classList.toggle('mobile-menu-open',a.classList.contains('mobile-open'))}function closeMobileMenu(){const a=$('#sidebar'),b=$('#navBackdrop');if(a)a.classList.remove('mobile-open');if(b)b.classList.remove('show');document.body.classList.remove('mobile-menu-open')}function table(h,rows){return '<div class="tablewrap"><table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+(rows||'<tr><td class="empty" colspan="'+h.length+'">Belum ada data</td></tr>')+'</tbody></table></div>'}
 function acts(t,id){return '<div class="actions"><button class="btn light" onclick="edit(\''+t+'\',\''+id+'\')">Edit</button><button class="btn danger" onclick="del(\''+t+'\',\''+id+'\')">Hapus</button></div>'}
 function f(label,name,type='text',extra=''){return '<div class="field"><label>'+label+'</label><input name="'+name+'" type="'+type+'" '+extra+'></div>'}
 function render(){ $('#tabs').innerHTML=nav.map(([k,n])=>'<button class="tab '+(tab===k?'active':'')+'" onclick="setTab(\''+k+'\')">'+n+'</button>').join('');
