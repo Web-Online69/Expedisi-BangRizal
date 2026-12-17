@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Expedisi Bangrizal",
   "short_name": "Expedisi",
-  "description": "Aplikasi operasional expedisi Nanang yang dapat digunakan offline.",
+  "description": "Aplikasi operasional Expedisi Bangrizal dengan sinkronisasi database online.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
