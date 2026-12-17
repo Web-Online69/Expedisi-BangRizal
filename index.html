@@ -131,6 +131,29 @@ td{background:#fff!important;color:#1f2937!important;border-color:#edf0f3!import
  .shell>aside{background:#fff!important}
  .mobile-drawer-head{color:#18212b!important}
 }
+
+/* Match the actual BMS Mitra Mobile drawer shown in the user's reference */
+#tabs .nav-group>summary,
+#tabs .nav-subgroup>summary{color:#374151!important;background:transparent!important}
+#tabs .nav-group>summary:hover,
+#tabs .nav-subgroup>summary:hover{background:#f3f6f8!important;color:#0d7b90!important}
+#tabs .nav-group>summary:after,
+#tabs .nav-subgroup>summary:after{color:#66dce5!important}
+#tabs .nav-icon{color:#87919a!important}
+#tabs .tab.active{position:relative!important;background:#eaf8fb!important;color:#176b7a!important;border-left:5px solid #20a9bb!important;border-radius:12px!important}
+#tabs .tab.active .nav-icon{color:#16899a!important}
+.mobile-drawer-head{border-bottom:1px solid #e3e8ee!important;padding:0 0 14px!important;min-height:74px}
+.mobile-drawer-head strong{font-size:20px!important;font-weight:500!important;color:#18212b!important}
+.mobile-drawer-head button{width:64px!important;height:64px!important;min-height:64px!important;border:1px solid #e3e8ee!important;border-radius:15px!important;background:#fff!important;color:#667085!important;font-size:24px!important}
+@media(max-width:700px){
+ .shell>aside{width:min(570px,82vw)!important;background:#fff!important;padding:14px 18px 22px!important;border-right:1px solid #dce2e7!important;box-shadow:8px 0 26px rgba(16,24,40,.12)!important}
+ .mobile-nav-backdrop{background:rgba(71,85,105,.48)!important}
+ #tabs .tab{min-height:58px!important;padding:13px 14px!important;border-radius:12px!important;font-size:16px!important;text-align:left!important}
+ #tabs .nav-group>summary{min-height:58px!important;padding:13px 14px!important;font-size:16px!important}
+ #tabs .nav-sub .tab{min-height:48px!important;font-size:14px!important}
+ .mobile-drawer-head{display:flex!important;align-items:center!important;justify-content:space-between!important}
+ .mobile-drawer-head strong{font-size:20px!important}
+}
 </style></head><body>
 <header class="desktop-header"><div class="head"><div class="brand"><div class="logo">🚚</div><div><h1>Expedisi Bangrizal</h1><small>Operasional Owner · Offline</small></div></div><span class="offline">● Data lokal</span></div></header>
 <div class="shell"><div class="mobile-topbar"><button type="button" class="mobile-menu-toggle" data-action="open-menu" aria-label="Buka menu">☰</button><strong>Expedisi Bangrizal</strong><span>OFFLINE</span></div><div id="navBackdrop" class="mobile-nav-backdrop" data-action="close-menu"></div><aside id="sidebar"><div class="mobile-drawer-head"><strong>Menu Expedisi</strong><button type="button" onclick="closeMobileMenu()" aria-label="Tutup menu">×</button></div><h1>EXPEDISI<br><small>Bangrizal · Owner</small></h1><nav id="tabs" class="tabs"></nav></aside>
