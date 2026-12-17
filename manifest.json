@@ -1,0 +1,10 @@
+{
+  "name": "Expedisi Bangrizal",
+  "short_name": "Expedisi",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f2f5f8",
+  "theme_color": "#102b46",
+  "description": "Aplikasi offline operasional expedisi Nanang",
+  "icons": []
+}
