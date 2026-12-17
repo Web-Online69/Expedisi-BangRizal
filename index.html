@@ -83,32 +83,54 @@ input,select,textarea{font-size:14px!important;min-height:42px}.btn{min-height:3
 @media(min-width:701px){.shell>aside{grid-column:1}.shell>main{grid-column:2}}
 
 
-/* BMS Mitra Mobile dark navy + cyan palette */
-:root{color-scheme:dark;--bms-bg:#08131e;--bms-surface:#102737;--bms-text:#e8f2fa;--bms-muted:#9bb4c4;--bms-border:#254457;--bms-accent:#16b8d2;--bms-nav:#0d2030;--bms-nav-hover:#17394c;--bms-nav-text:#d1e3ed}
-html,body{background:#08131e!important;color:#e8f2fa!important}
-.shell,.shell>main{background:#08131e!important;color:#e8f2fa!important}
-.shell>aside{background:#0d2030!important;color:#e8f2fa!important;border-right:1px solid #254053!important}
-.shell>aside h1,.shell>aside h1 small{color:#e8f2fa!important}
-#tabs .tab{color:#d1e3ed!important;background:transparent!important;border-color:transparent!important}
-#tabs .tab:hover,#tabs .tab.active{background:#17394c!important;color:#66e6ef!important}
-.stat,.panel,.check,.tablewrap{background:#102737!important;color:#e8f2fa!important;border-color:#254457!important}
-.stat small,.muted,footer{color:#9bb4c4!important}
-.stat strong,.total{color:#5be4ec!important}
-.panel h2,.panel h3{color:#e8f2fa!important}
-label{color:#bad3e0!important}
-input,select,textarea{background:#071924!important;color:#f0f8fc!important;border-color:#315163!important}
-input::placeholder,textarea::placeholder{color:#779aab!important}
-.btn{background:#16b8d2!important;color:#04131c!important;border-color:#16b8d2!important}
-.btn.light{background:#17394c!important;color:#d1e3ed!important;border-color:#315163!important}
-.btn.danger{background:rgba(239,68,68,.12)!important;color:#ffb4b4!important;border-color:rgba(239,68,68,.3)!important}
-.tablewrap{background:#102737!important}
-table{background:#102737!important;color:#e8f2fa!important}
-th{background:#17394c!important;color:#a0c7d8!important;border-color:#244154!important}
-td{background:#102737!important;color:#e8f2fa!important;border-color:#244154!important}
-.pill{background:#245266!important;color:#d1e3ed!important}.pill.ok{background:#173d36!important;color:#80e0a8!important}.pill.warn{background:#493b1e!important;color:#f4cf7a!important}
-.notice{background:#493b1e!important;border-color:#8b6a2a!important;color:#ffe3a3!important}
-.empty{color:#9bb4c4!important}
-@media(max-width:700px){.mobile-topbar{background:#0d2030!important;color:#fff!important;border-bottom-color:#254053!important}.mobile-menu-toggle,.mobile-drawer-head button{background:#17394c!important;color:#66e6ef!important}.shell>aside{background:#0d2030!important}}
+/* BMS Mitra Mobile: light gray/white + cyan accent palette */
+:root{
+ color-scheme:light;
+ --bms-bg:#f4f6f8;
+ --bms-surface:#ffffff;
+ --bms-surface-soft:#f8fafb;
+ --bms-text:#18212b;
+ --bms-text-2:#374151;
+ --bms-muted:#667085;
+ --bms-border:#e3e8ee;
+ --bms-border-strong:#cfd7df;
+ --bms-accent:#17a9c3;
+ --bms-accent-soft:#edf9fb;
+ --bms-success:#2f855a;
+ --bms-warning:#b7791f;
+ --bms-danger:#c24141;
+}
+html,body,.shell,.shell>main{background:#f4f6f8!important;color:#18212b!important}
+.shell>aside{background:#fff!important;color:#18212b!important;border-right:1px solid #e3e8ee!important}
+.shell>aside h1,.shell>aside h1 small{color:#18212b!important}
+#tabs .tab{color:#374151!important;background:transparent!important;border-color:transparent!important}
+#tabs .tab:hover{background:#f3f6f8!important;color:#0d7b90!important}
+#tabs .tab.active{background:#edf9fb!important;color:#0d7b90!important}
+.stat,.panel,.check,.tablewrap{background:#fff!important;color:#18212b!important;border-color:#e3e8ee!important;box-shadow:0 1px 2px rgba(16,24,40,.04)!important}
+.stat small,.muted,footer{color:#667085!important}
+.stat strong,.total{color:#1297af!important}
+.panel h2,.panel h3{color:#18212b!important}
+label{color:#374151!important}
+input,select,textarea{background:#fff!important;color:#18212b!important;border-color:#cfd7df!important}
+input::placeholder,textarea::placeholder{color:#98a2b3!important}
+.btn{background:#17a9c3!important;color:#fff!important;border-color:#17a9c3!important}
+.btn.light{background:#fff!important;color:#374151!important;border-color:#cfd7df!important}
+.btn.danger{background:#fff4f4!important;color:#c24141!important;border-color:#edc7c7!important}
+table{background:#fff!important;color:#18212b!important}
+th{background:#f8fafb!important;color:#475467!important;border-color:#e3e8ee!important}
+td{background:#fff!important;color:#1f2937!important;border-color:#edf0f3!important}
+.pill{background:#eef1f3!important;color:#475467!important}
+.pill.ok{background:#effaf4!important;color:#2f855a!important}
+.pill.warn{background:#fff9ec!important;color:#946515!important}
+.notice{background:#fff9ec!important;border-color:#f0dfb5!important;color:#854a0e!important}
+.empty{color:#667085!important}
+@media(max-width:700px){
+ .mobile-topbar{background:#fff!important;color:#18212b!important;border-bottom:1px solid #e3e8ee!important;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+ .mobile-topbar span{color:#667085!important}
+ .mobile-menu-toggle,.mobile-drawer-head button{background:#edf9fb!important;color:#0d7b90!important}
+ .shell>aside{background:#fff!important}
+ .mobile-drawer-head{color:#18212b!important}
+}
 </style></head><body>
 <header class="desktop-header"><div class="head"><div class="brand"><div class="logo">🚚</div><div><h1>Expedisi Bangrizal</h1><small>Operasional Owner · Offline</small></div></div><span class="offline">● Data lokal</span></div></header>
 <div class="shell"><div class="mobile-topbar"><button type="button" class="mobile-menu-toggle" data-action="open-menu" aria-label="Buka menu">☰</button><strong>Expedisi Bangrizal</strong><span>OFFLINE</span></div><div id="navBackdrop" class="mobile-nav-backdrop" data-action="close-menu"></div><aside id="sidebar"><div class="mobile-drawer-head"><strong>Menu Expedisi</strong><button type="button" onclick="closeMobileMenu()" aria-label="Tutup menu">×</button></div><h1>EXPEDISI<br><small>Bangrizal · Owner</small></h1><nav id="tabs" class="tabs"></nav></aside>
