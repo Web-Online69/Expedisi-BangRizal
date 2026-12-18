@@ -1,4 +1,4 @@
-const CACHE='expedisi-bangrizal-v13';
+const CACHE='expedisi-bangrizal-v14';
 const ASSETS=['./','./index.html','./manifest.json','./icon.svg','./logo.svg'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
