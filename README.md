@@ -1,4 +1,4 @@
-# Expedisi LPE
+# LPE Ekspedisi
 
 Aplikasi operasional expedisi mandiri dengan penyimpanan lokal di perangkat.
 
