@@ -295,8 +295,8 @@ function closeProfitLoss(){
  const last=[...(db.closings||[])].sort((a,b)=>(b.tanggal||'').localeCompare(a.tanggal||''))[0];if(last&&cutoff<=last.tanggal)return alert('Tanggal closing harus setelah closing terakhir ('+date(last.tanggal)+').');
  const p=closingPreview(cutoff);if(!p.sj.length&&!p.expenses.length)return alert('Belum ada transaksi yang memenuhi syarat untuk closing pada tanggal ini.');
  const closed=new Set((db.closings||[]).flatMap(x=>x.sjIds||[])),pending=db.sj.filter(s=>(s.tanggal||'')<=cutoff&&!closed.has(s.id)&&!p.sj.some(x=>x.id===s.id));
- const pendingNoInv=pending.filter(s=>!invFor(s.id)).length,pendingNoPay=pending.filter(s=>invFor(s.id)&&!payFor(invFor(s.id).id)).length;
- const message='Tutup Laba Rugi sampai '+date(cutoff)+'?\\n\\nSJ masuk closing: '+p.sj.length+'\\nPendapatan: '+money(p.gross)+'\\nPajak & potongan aktual: '+money(p.deductions)+'\\nBiaya SJ: '+money(p.sjCost)+'\\nBOP umum: '+money(p.bop)+'\\nLaba/rugi bersih: '+money(p.profit)+'\\n\\nTidak ikut closing dan diteruskan: '+pendingNoInv+' SJ belum INV, '+pendingNoPay+' SJ belum dibayar.';
+ const pendingNoInv=pending.filter(s=>!invFor(s.id)).length,pendingNoPay=pending.filter(s=>invFor(s.id)&&(!payFor(invFor(s.id).id)||(payFor(invFor(s.id).id).tanggal||'')>cutoff)).length;
+ const message='Tutup Laba Rugi sampai '+date(cutoff)+'?\n\nSJ masuk closing: '+p.sj.length+'\nPendapatan: '+money(p.gross)+'\nPajak & potongan aktual: '+money(p.deductions)+'\nBiaya SJ: '+money(p.sjCost)+'\nBOP umum: '+money(p.bop)+'\nLaba/rugi bersih: '+money(p.profit)+'\n\nTidak ikut closing dan diteruskan: '+pendingNoInv+' SJ belum INV, '+pendingNoPay+' SJ belum dibayar.';
  if(!confirm(message))return;
  db.closings.push({id:uid(),tanggal:cutoff,dibuatPada:new Date().toISOString(),sjIds:p.sj.map(s=>s.id),invIds:p.invIds,paymentIds:p.paymentIds,expenseIds:p.expenses.map(e=>e.id),jumlahSJ:p.sj.length,gross:p.gross,deductions:p.deductions,sjCost:p.sjCost,bop:p.bop,cost:p.cost,net:p.net,profit:p.profit,pendingNoInv,pendingNoPay});save();alert('Closing Laba Rugi berhasil disimpan. Data yang belum INV atau belum dibayar tetap diteruskan ke closing berikutnya.');
 }
