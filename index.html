@@ -316,9 +316,9 @@ function fillEdit(){
   if(form.elements.nilai){form.elements.nilai.value=row.nilai??'';formatNominalInput(form.elements.nilai);}
   const inf=$('#sjTariffInfo');if(inf){const d=sjDeductions(row);inf.textContent='Tarif tersimpan '+money(row.nilai)+' · Pajak '+money(d.tax)+' · Potongan/SJ '+money(d.perSj)+' · Potongan % '+money(d.pct)+' · Potongan lain '+money(d.other)}
  }else{
-  Object.entries(row).forEach(([name,value])=>{if(value===null||value===undefined||typeof value==='object')return;const field=form.elements.namedItem(name);if(!field)return;if(field.type==='checkbox')field.checked=!!value;else field.value=value});
+  Object.entries(row).forEach(([name,value])=>{if(value===null||value===undefined||typeof value==='object')return;const field=form.elements.namedItem(name);if(!field)return;if(field.type==='checkbox')field.checked=!!value;else{field.value=value;if(field.classList.contains('nominal-input'))formatNominalInput(field)}});
   if(type==='inv')fillInv();
-  if(type==='payments'){if(form.elements.invId)form.elements.invId.value=row.invId;if(form.elements.received)form.elements.received.value=row.received;calcPay()}
+  if(type==='payments'){if(form.elements.invId)form.elements.invId.value=row.invId;if(form.elements.received){form.elements.received.value=row.received;formatNominalInput(form.elements.received)}calcPay()}
  }
  const submit=form.querySelector('button[type="submit"],button:not([type])');if(submit)submit.textContent='Simpan Perubahan';
  const panel=form.closest('.panel');if(panel){let note=panel.querySelector('.edit-record-note');if(!note){note=document.createElement('div');note.className='notice edit-record-note';form.prepend(note)}note.textContent='Mode edit: data transaksi lama sudah dimuat. Ubah bagian yang diperlukan saja, lalu simpan.'}
