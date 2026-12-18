@@ -1,4 +1,4 @@
-# Expedisi Bangrizal
+# Expedisi LPE
 
 Aplikasi operasional expedisi mandiri dengan penyimpanan lokal di perangkat.
 
