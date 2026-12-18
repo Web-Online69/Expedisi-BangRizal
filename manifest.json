@@ -11,7 +11,13 @@
   "theme_color": "#102b46",
   "icons": [
     {
-      "src": "./LPE%E2%80%99ekspedisi%20Speed%20Delivery%20Logo.ico?v=1",
+      "src": "./icon.svg?v=4",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./LPE%E2%80%99ekspedisi%20Speed%20Delivery%20Logo.ico",
       "sizes": "any",
       "type": "image/x-icon",
       "purpose": "any"
