@@ -290,7 +290,7 @@ function closingPreview(cutoff){
  const sjCost=linkedCosts.reduce((a,e)=>a+(+e.nominal||0),0),bop=generalCosts.reduce((a,e)=>a+(+e.nominal||0),0);
  return {sj:eligible,invIds,paymentIds,expenses:expenseRows,gross,deductions,sjCost,bop,cost:sjCost+bop,net:gross-deductions,profit:gross-deductions-sjCost-bop};
 }
-function closeProfitLoss(){
+async function closeProfitLoss(){
  const cutoff=$('#closingDate')?.value||'';if(!cutoff)return alert('Pilih tanggal closing terlebih dahulu.');
  const last=[...(db.closings||[])].sort((a,b)=>(b.tanggal||'').localeCompare(a.tanggal||''))[0];if(last&&cutoff<=last.tanggal)return alert('Tanggal closing harus setelah closing terakhir ('+date(last.tanggal)+').');
  const p=closingPreview(cutoff);if(!p.sj.length&&!p.expenses.length)return alert('Belum ada transaksi yang memenuhi syarat untuk closing pada tanggal ini.');
@@ -298,7 +298,7 @@ function closeProfitLoss(){
  const pendingNoInv=pending.filter(s=>!invFor(s.id)).length,pendingNoPay=pending.filter(s=>invFor(s.id)&&(!payFor(invFor(s.id).id)||(payFor(invFor(s.id).id).tanggal||'')>cutoff)).length;
  const message='Tutup Laba Rugi sampai '+date(cutoff)+'?\n\nSJ masuk closing: '+p.sj.length+'\nPendapatan: '+money(p.gross)+'\nPajak & potongan aktual: '+money(p.deductions)+'\nBiaya SJ: '+money(p.sjCost)+'\nBOP umum: '+money(p.bop)+'\nLaba/rugi bersih: '+money(p.profit)+'\n\nTidak ikut closing dan diteruskan: '+pendingNoInv+' SJ belum INV, '+pendingNoPay+' SJ belum dibayar.';
  if(!confirm(message))return;
- db.closings.push({id:uid(),tanggal:cutoff,dibuatPada:new Date().toISOString(),sjIds:p.sj.map(s=>s.id),invIds:p.invIds,paymentIds:p.paymentIds,expenseIds:p.expenses.map(e=>e.id),jumlahSJ:p.sj.length,gross:p.gross,deductions:p.deductions,sjCost:p.sjCost,bop:p.bop,cost:p.cost,net:p.net,profit:p.profit,pendingNoInv,pendingNoPay});save();alert('Closing Laba Rugi berhasil disimpan. Data yang belum INV atau belum dibayar tetap diteruskan ke closing berikutnya.');
+ db.closings.push({id:uid(),tanggal:cutoff,dibuatPada:new Date().toISOString(),sjIds:p.sj.map(s=>s.id),invIds:p.invIds,paymentIds:p.paymentIds,expenseIds:p.expenses.map(e=>e.id),jumlahSJ:p.sj.length,gross:p.gross,deductions:p.deductions,sjCost:p.sjCost,bop:p.bop,cost:p.cost,net:p.net,profit:p.profit,pendingNoInv,pendingNoPay});await save();alert('Closing Laba Rugi berhasil disimpan. Data yang belum INV atau belum dibayar tetap diteruskan ke closing berikutnya.');
 }
 function closingHistoryRows(){return [...(db.closings||[])].sort((a,b)=>(b.tanggal||'').localeCompare(a.tanggal||'')).map(x=>'<tr><td>'+date(x.tanggal)+'</td><td>'+x.jumlahSJ+'</td><td class="money">'+money(x.gross)+'</td><td class="money">'+money(x.deductions)+'</td><td class="money">'+money(x.cost)+'</td><td class="money"><b>'+money(x.profit)+'</b></td><td><span class="pill ok">Tersimpan</span></td></tr>').join('')}
 function setPLMonth(v){plMonth=v;render()}
