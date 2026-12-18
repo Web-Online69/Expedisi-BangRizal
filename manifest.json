@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Expedisi LPE",
+  "name": "LPE Ekspedisi",
   "short_name": "LPE",
-  "description": "Aplikasi operasional Expedisi LPE dengan sinkronisasi database online.",
+  "description": "Aplikasi operasional LPE Ekspedisi dengan sinkronisasi database online.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
